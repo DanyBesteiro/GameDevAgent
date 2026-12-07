@@ -1,0 +1,31 @@
+services:
+  gamedev-agent:
+    image: gamedev-agent:local
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: gamedev-agent
+
+    working_dir: /workspace
+
+    volumes:
+      - ./workspace:/workspace
+      - ./data/opencode-config:/home/agent/.config/opencode
+      - ./data/opencode-data:/home/agent/.local/share/opencode
+      - ./data/opencode-cache:/home/agent/.cache/opencode
+
+    environment:
+      HOME: /home/agent
+      XDG_CONFIG_HOME: /home/agent/.config
+
+    init: true
+    stdin_open: true
+    tty: true
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
