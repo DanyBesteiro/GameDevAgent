@@ -12,6 +12,9 @@ services:
 
     volumes:
       - ./workspace:/workspace
+      - ./src:/app/src
+      - ./tests:/app/tests
+
       - ./data/opencode-config:/home/agent/.config/opencode
       - ./data/opencode-data:/home/agent/.local/share/opencode
       - ./data/opencode-cache:/home/agent/.cache/opencode
@@ -19,6 +22,7 @@ services:
     environment:
       HOME: /home/agent
       XDG_CONFIG_HOME: /home/agent/.config
+      PYTHONPATH: /app/src
 
     init: true
     stdin_open: true

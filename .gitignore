@@ -1,4 +1,21 @@
+# OpenCode credentials, sessions and cache
 data/
+
+# Repositories managed by the agent
 workspace/*
 !workspace/.gitkeep
+
+# Environment variables
 .env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
