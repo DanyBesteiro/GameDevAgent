@@ -23,6 +23,7 @@ services:
       HOME: /home/agent
       XDG_CONFIG_HOME: /home/agent/.config
       PYTHONPATH: /app/src
+      GH_TOKEN: "${GH_TOKEN:?GH_TOKEN must be configured}"
 
     init: true
     stdin_open: true
