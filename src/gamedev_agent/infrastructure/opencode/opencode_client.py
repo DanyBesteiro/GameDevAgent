@@ -22,9 +22,11 @@ class OpenCodeClient:
         self,
         executable: str = "opencode",
         timeout: int = 600,
+        agent: str | None = None,
     ) -> None:
         self.executable = executable
         self.timeout = timeout
+        self.agent = agent
 
     def get_version(self) -> str:
         executable_path = shutil.which(self.executable)
@@ -71,13 +73,19 @@ class OpenCodeClient:
                 f"Working directory does not exist: {working_directory}"
             )
 
+        command = [
+            executable_path,
+            "run",
+        ]
+
+        if self.agent:
+            command.extend(["--agent", self.agent])
+
+        command.append(prompt)
+
         try:
             result = subprocess.run(
-                [
-                    executable_path,
-                    "run",
-                    prompt,
-                ],
+                command,
                 cwd=working_directory,
                 capture_output=True,
                 text=True,
